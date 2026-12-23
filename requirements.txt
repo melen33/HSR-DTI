@@ -1,0 +1,11 @@
+numpy>=1.23
+pandas>=1.5
+scipy>=1.10
+scikit-learn>=1.2
+torch>=2.0
+transformers>=4.35
+rdkit>=2023.3
+omegaconf>=2.3
+PyYAML>=6.0
+prettytable>=3.7
+tqdm>=4.65

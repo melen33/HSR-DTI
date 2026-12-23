@@ -1,0 +1,84 @@
+run:
+  data: apo_holo_cluster30
+  split: temporal_binary
+  fold: 1
+  task-mode: binary
+  temporal-binary-root: datasets/apo_holo_dti/drug_cold/classification
+  protein-feature-path: datasets/apo_holo_dti/esm2_features.pkl
+  protein-flex-path: datasets/apo_holo_dti/dynamine.csv
+  cv-results-file: results/apo_holo_drug_cold_seed6/cv_results.txt
+model:
+  drug-encoder-backend: native
+  protein-encoder-backend: esm2
+  no-drug-flex: true
+  no-protein-flex: true
+  no-protein-induced-gate: true
+  no-drug-induced-gate: true
+  no-flex-attention-bias: true
+  no-flex-calibration: true
+  no-relation-alignment: true
+  alignment-target: none
+  predictor-pooling: protein_attention
+  predictor-head: interaction_mlp
+  predictor-dropout: 0.1
+  use-flex-film: true
+  film-side: protein
+  film-mode: scale_shift
+  film-flex-encoding: raw
+  film-hidden-dim: 128
+  protein-film-use-protein-flex: true
+  no-protein-film-use-drug-flex: true
+  film-dropout: 0.3
+  film-gamma-scale: 0.3
+  film-beta-scale: 0.05
+structure:
+  structure-supervision-root: datasets/apo_holo_dti/drug_cold/structure
+  structure-supervision-batch-size: 4
+  structure-supervision-weight: 4.0
+  structure-supervision-geometry-weight: 1.0
+  structure-supervision-mode: pocket_residue
+  structure-supervision-interval: 2
+  structure-supervision-margin: 0.1
+  structure-supervision-ranking-weight: 0.0
+  structure-supervision-site-ranking-weight: 0.0
+  structure-supervision-residue-ranking-min-gap: 0.1
+  structure-supervision-residue-ranking-temperature: 0.5
+  structure-supervision-apo-root: .
+  structure-supervision-esm-cache: datasets/apo_holo_dti/esm2_features.pkl
+  structure-supervision-dynamine: datasets/apo_holo_dti/dynamine.csv
+  structure-supervision-ntabs: datasets/apo_holo_dti/ntabs.csv
+hsr:
+  struct_mode: film_only_pure_rank
+  pocket_contrast_weight: 1.0
+  pocket_contrast_temp: 0.5
+  intra_rank_weight: 1.0
+  response_attn_bias_init: 0.3
+  response_attn_bias_lr_mult: 10.0
+  response_attn_bias_positive: true
+  dir_lr_mult: 10.0
+training:
+  task_mode: binary
+  TRAIN:
+    BATCH_SIZE: 64
+    MAX_EPOCH: 100
+    SEED: 6
+    VALIDATION_SELECTION_METRIC: auroc_plus_auprc
+    LR: 0.00015
+    WEIGHT_DECAY: 1.0e-06
+    lambda_mlm: 1.0
+    MASK_PROBABILITY: 0.15
+    TARGET_RANDOM_DROP_RATIO: 0.7
+    MLM: true
+    PR_PATH: pr_f_1280_2000.pkl
+    SAVE_MODEL: true
+    SAVE_LAST_EPOCH: false
+    OUTPUT_DIR: hsr_dti_apo_drug_cold_seed_
+    QUIET_PROGRESS: true
+    EARLY_STOP: true
+    EARLY_STOP_PATIENCE: 10
+    EARLY_STOP_DELTA: 0.0
+    USE_AMP: false
+    GRAD_CLIP: 1.0
+    GRADIENT_ACCUMULATION_STEPS: 1
+  TEST:
+    COLLECT_EMB: false
