@@ -1,0 +1,29 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Datasets, checkpoints, and experiment outputs (distributed separately)
+datasets/
+results/
+checkpoints/
+logs/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npz
+*.parquet
+*.h5
+*.tar.gz
+*.zip
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
